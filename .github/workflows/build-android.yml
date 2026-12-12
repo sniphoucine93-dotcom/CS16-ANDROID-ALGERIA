@@ -1,0 +1,58 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Build CS16Client Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project configuration
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream CS16Client with submodules
+        uses: actions/checkout@v4
+        with:
+          repository: FWGS/cs16-client
+          ref: main
+          path: cs16-client
+          fetch-depth: 1
+          submodules: recursive
+
+      - name: Fetch YaPB history
+        run: git -C 3rdparty/yapb fetch --unshallow origin
+        working-directory: cs16-client
+
+      - name: Install build dependencies
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y ccache
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: cs16-client/android/**/*.gradle*
+
+      - name: Build debug APK
+        working-directory: cs16-client/android
+        run: ./gradlew assembleGitDebug --no-daemon
+
+      - name: Publish APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CS16Client-Android
+          path: cs16-client/android/app/build/outputs/apk/git/debug/app-git-debug.apk
+          if-no-files-found: error
+          retention-days: 7
