@@ -1,2 +1,36 @@
-# CS16-ANDROID-ALGERIA
-CS 1.6 Android Project – Mobile touch controls, offline and online gameplay support, based on the open-source Xash3D engine.
+# CS 1.6 Android — Algeria
+
+مشروع Android لتشغيل عميل CS16Client على الهاتف، بالاعتماد على مشروع FWGS المفتوح المصدر ومحرك Xash3D FWGS.
+
+## الحالة الحالية
+- إعداد مستودع المشروع.
+- إعداد بناء APK للأندرويد عبر GitHub Actions (تشغيل يدوي لتجنب استهلاك الدقائق دون إذن).
+- لم يتم إنشاء APK بعد؛ يجب نجاح عملية البناء أولاً.
+
+## طريقة العمل
+هذا المستودع يحتوي إعدادات البناء والتوثيق. مصدر عميل اللعبة الأصلي هو:
+https://github.com/FWGS/cs16-client
+
+يتم جلب المصدر مع الوحدات الفرعية (submodules) وبناء نسخة Android Debug APK.
+
+## المتطلبات لتشغيل اللعبة
+1. تثبيت أحدث إصدار متوافق من Xash3D FWGS: https://github.com/FWGS/xash3d-fwgs
+2. امتلاك نسخة قانونية من Counter-Strike على Steam.
+3. نسخ مجلدي `valve` و`cstrike` من ملفات اللعبة التي تملكها إلى مجلد بيانات Xash3D حسب تعليمات التطبيق.
+4. تثبيت APK الناتج.
+
+**مهم:** لا يتضمن هذا المستودع ملفات اللعبة التجارية أو خرائطها أو أصواتها أو نماذجها. يجب على المستخدم توفير ملفات اللعبة من نسخته القانونية. لا نضمن اللعب Offline ضد Bots أو Online حتى يتم اختبار APK وملفات اللعبة ومحرك Xash3D فعلياً على جهاز Android.
+
+## بناء APK
+1. افتح تبويب **Actions** في GitHub.
+2. اختر **Build Android APK**.
+3. اضغط **Run workflow** ثم **Run workflow** مرة أخرى.
+4. بعد نجاح البناء، افتح نتيجة التشغيل وحمّل Artifact باسم `CS16Client-Android`.
+
+هذا البناء يدوي فقط، ولا يبدأ تلقائياً مع كل تعديل.
+
+## المصدر والترخيص
+- Client: https://github.com/FWGS/cs16-client
+- Engine: https://github.com/FWGS/xash3d-fwgs
+
+راجع تراخيص كل مشروع وشروط Valve/Steam قبل إعادة التوزيع أو الاستخدام التجاري. هذا المشروع المجتمعي غير تابع رسمياً لشركة Valve.
